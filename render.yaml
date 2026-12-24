@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: gnh-rfq-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.0
+      - key: CORS_ORIGIN
+        sync: false
+
+  - type: web
+    name: gnh-rfq-frontend
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.0
+      - key: BACKEND_INTERNAL_URL
+        fromService:
+          type: web
+          name: gnh-rfq-backend
+          property: hostport

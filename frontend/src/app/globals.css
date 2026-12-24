@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef1f4;
+  --bg-hover: #f8f9fb;
+
+  --border-hairline: #e2e6ec;
+  --border-strong: #cbd2dc;
+
+  --ink-primary: #111827;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+
+  --accent: #0f5c52;
+  --accent-hover: #0a463f;
+  --accent-soft: #eaf4f2;
+  --accent-ink: #0c4b43;
+  --focus-ring: #0f5c52;
+
+  --cold-bg: #eef5fb;
+  --cold-ink: #154c79;
+  --cold-border: #c9def0;
+
+  --ambient-bg: #f4f3ef;
+  --ambient-ink: #4a463d;
+  --ambient-border: #dedad0;
+
+  --status-pending-bg: #fef8eb;
+  --status-pending-ink: #85520c;
+  --status-pending-border: #f0dcb1;
+
+  --status-quoted-bg: #edf4ff;
+  --status-quoted-ink: #1e40af;
+  --status-quoted-border: #c4d8fd;
+
+  --status-approved-bg: #ebf7f0;
+  --status-approved-ink: #166534;
+  --status-approved-border: #bce2ca;
+
+  --status-dispatched-bg: #eaf4f2;
+  --status-dispatched-ink: #0c4b43;
+  --status-dispatched-border: #b8ddd6;
+
+  --danger-bg: #fef2f2;
+  --danger-ink: #b91c1c;
+  --danger-border: #fecaca;
+
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.interactive-surface {
+  transition:
+    background-color 150ms var(--ease-standard),
+    border-color 150ms var(--ease-standard),
+    color 150ms var(--ease-standard),
+    transform 120ms var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-surface {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "gnh-rfq-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GNH Pharma RFQ Portal — Specialty Medicine Catalog, Quote Request & Pharmacist Review Desk",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "seed": "npm --prefix backend run seed",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev": "node scripts/dev.mjs"
+  }
+}
