@@ -43,4 +43,19 @@ A clean, modular full-stack web application for specialty pharmaceutical sourcin
 4. **Demo flow**:
    - Open `http://localhost:3000` to browse and search the 12 specialty medicines.
    - Click **Request Quote** on any medicine (e.g., `Keytruda 100mg/4ml`) and switch **Buyer Role** between `Patient`, `Trade / Hospital`, and `Doctor` to see the dynamic compliance document prompt.
-   - Submit an RFQ to receive a tracking ID (e.g., `RFQ-1005`), then switch to **Pharmacist View** (`/admin`) in the top bar to review the document, enter an estimated price and shipping note, send the quote, and approve it.
+   - Submit an RFQ to receive a tracking ID (e.g., `RFQ-1005`), then switch to **Pharmacist Desk** (`/admin`) to review the document, enter an estimated price and shipping note, send the quote, and accept/dispatch via `/rfq/[trackingCode]`.
+
+## Deploying for Free (Vercel + Render)
+
+1. **Backend (`backend/`) on Render Free Web Service** (no Blueprint required):
+   - In Render → **New +** → **Web Service** → connect `Dinesh2112/GNH`.
+   - **Root Directory**: `backend`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Instance Type**: `Free`
+   - **Env Var**: `NODE_VERSION` = `24.13.0`
+2. **Frontend (`frontend/`) on Vercel Hobby (Free)**:
+   - In Vercel → **Add New Project** → import `Dinesh2112/GNH`.
+   - **Root Directory**: `frontend`
+   - **Env Var**: `BACKEND_INTERNAL_URL` = `https://<your-backend-service>.onrender.com`
+

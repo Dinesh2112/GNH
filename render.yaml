@@ -2,6 +2,7 @@ services:
   - type: web
     name: gnh-rfq-backend
     runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
@@ -14,6 +15,7 @@ services:
   - type: web
     name: gnh-rfq-frontend
     runtime: node
+    plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
     startCommand: npm start
